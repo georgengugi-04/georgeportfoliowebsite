@@ -22,11 +22,11 @@ export function simulate(transaction: boolean, idempotency: boolean): { steps: S
     res.push("Ben");
     push("Ben", "INSERT reservation, UPDATE stock = 0. Ben was told there was one left, too.", "bad");
   } else {
-    push("Alice", "BEGIN; SELECT stock FOR UPDATE → 1. The row is now locked.");
-    push("Ben", "BEGIN; SELECT stock FOR UPDATE. Blocked: waits for Alice's lock.");
+    push("Alice", "BEGIN; UPDATE stock = stock − 1 WHERE stock >= 1 → 1 row matched. The row is now locked.");
+    push("Ben", "BEGIN; the same conditional UPDATE. Blocked: waits for Alice's row lock.");
     res.push("Alice"); stock = 0;
-    push("Alice", "INSERT reservation, UPDATE stock = 0, COMMIT.", "good");
-    push("Ben", "Lock released. SELECT stock → 0. ROLLBACK, respond 409 sold out.", "good");
+    push("Alice", "INSERT reservation, COMMIT. Stock is now 0.", "good");
+    push("Ben", "Lock released. WHERE stock >= 1 is checked again against 0 → no row. ROLLBACK, respond 409 sold out.", "good");
   }
 
   push("Network", "Alice's success response is lost on a weak connection. Her app times out and retries.");

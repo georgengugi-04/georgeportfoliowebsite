@@ -8,6 +8,7 @@ import PhoneFrame from "@/components/work/PhoneFrame";
 import ProjectVisual from "@/components/work/ProjectVisual";
 import YouTubeEmbed from "@/components/work/YouTubeEmbed";
 import Reveal from "@/components/ui/Reveal";
+import TransactionEngine from "@/components/worlds/pamoja/TransactionEngine";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -216,6 +217,19 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <h2 className="eyebrow">App screens</h2>
             <p className="mt-3 max-w-xl text-mist">{project.screensPending}</p>
           </Reveal>
+        </section>
+      )}
+
+      {project.slug === "pamoja" && (
+        <section className="container-page mt-24 md:mt-28" aria-labelledby="engine-h">
+          <Reveal>
+            <span className="eyebrow">The Transaction Engine</span>
+            <h2 id="engine-h" className="mt-4 max-w-3xl font-display text-display-md text-balance">What happens when two customers reserve the same stock.</h2>
+            <p className="mt-4 max-w-2xl text-mist text-balance">
+              Step through the real mechanics of the service: the conditional UPDATE and row lock, the unique idempotency key, and release racing expiry. Switch off the guard to see the failure each piece prevents.
+            </p>
+          </Reveal>
+          <div className="mt-8"><TransactionEngine /></div>
         </section>
       )}
 
